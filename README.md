@@ -130,6 +130,6 @@ The validator is deterministic and returns JSON with a nonzero `checks_run` coun
 
 ## Copyright and license
 
-Copyright (c) 2026 aside-combination-jev contributors. The project is released under the MIT License; see `LICENSE`.
+Copyright (c) 2026 kims6305-bjk. Source-available, non-commercial — see [LICENSE](LICENSE) and [NOTICE](NOTICE). GitHub forks and pull requests are welcome; commercial use and redistribution outside a GitHub fork need written permission. Copies obtained before 2026-12-05 stay under MIT.
 
 Korean documentation: `README.ko.md`.

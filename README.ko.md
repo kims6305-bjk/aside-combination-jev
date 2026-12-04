@@ -130,6 +130,6 @@ Validator는 결정적이며 0보다 큰 `checks_run`을 JSON으로 반환합니
 
 ## 저작권과 라이선스
 
-Copyright (c) 2026 aside-combination-jev contributors. 이 프로젝트는 MIT License로 배포됩니다. `LICENSE`를 확인하십시오.
+Copyright (c) 2026 kims6305-bjk. 소스 공개·비상업 라이선스 — [LICENSE](LICENSE)·[NOTICE](NOTICE) 참고. GitHub 포크·PR은 환영하며, 상업 이용과 포크 밖 재배포는 사전 서면 허락이 필요합니다. 2026-12-05 이전에 받은 사본은 MIT가 유지됩니다.
 
 English documentation: `README.md`.
