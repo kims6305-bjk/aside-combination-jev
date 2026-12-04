@@ -90,8 +90,8 @@ def validate(skill_path: Path) -> dict[str, object]:
         check(pattern.search(public_text) is None, f"forbidden:{label}", failures)
 
     checks += 3
-    check("Copyright (c) 2026 aside-combination-jev contributors" in texts["license"], "project_copyright_missing", failures)
-    check("MIT License" in texts["license"], "license_missing", failures)
+    check("Copyright (c) 2026 kims6305-bjk" in texts["license"], "project_copyright_missing", failures)
+    check("Source-Available Non-Commercial License 1.0" in texts["license"], "license_missing", failures)
     check(not (ROOT / "README.en.md").exists(), "legacy_english_readme_present", failures)
 
     return {"valid": not failures, "checks_run": checks, "failures": failures, "skill": str(skill_path)}
