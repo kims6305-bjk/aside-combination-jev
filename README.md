@@ -133,3 +133,9 @@ The validator is deterministic and returns JSON with a nonzero `checks_run` coun
 Copyright (c) 2026 kims6305-bjk. Source-available, non-commercial — see [LICENSE](LICENSE) and [NOTICE](NOTICE). GitHub forks and pull requests are welcome; commercial use and redistribution outside a GitHub fork need written permission. Copies obtained before 2026-12-05 stay under MIT.
 
 Korean documentation: `README.ko.md`.
+
+## Glama
+
+[![aside-combination-jev MCP server](https://glama.ai/mcp/servers/kims6305-bjk/aside-combination-jev/badges/card.svg)](https://glama.ai/mcp/servers/kims6305-bjk/aside-combination-jev)
+
+This server is listed on [Glama](https://glama.ai/mcp/servers/kims6305-bjk/aside-combination-jev). There you can browse its tools, check its quality score, and try it online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
