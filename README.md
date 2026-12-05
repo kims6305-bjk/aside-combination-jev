@@ -130,7 +130,7 @@ The validator is deterministic and returns JSON with a nonzero `checks_run` coun
 
 ## Copyright and license
 
-Copyright (c) 2026 kims6305-bjk. Source-available, non-commercial — see [LICENSE](LICENSE) and [NOTICE](NOTICE). GitHub forks and pull requests are welcome; commercial use and redistribution outside a GitHub fork need written permission. Copies obtained before 2026-12-05 stay under MIT.
+Copyright (c) 2026 kims6305-bjk. AGPL-3.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE). Free to use, modify and redistribute, including commercially; modified versions (including network services) must publish their source under AGPL-3.0 and keep the attribution in NOTICE.
 
 Korean documentation: `README.ko.md`.
 

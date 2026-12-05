@@ -2,7 +2,7 @@
 name: aside-combination-jev
 description: Run or review policy-gated browser tasks with explicit adapters, exact completion checks, and offline-verifiable receipts.
 version: 0.1.1
-license: LicenseRef-kims6305-SAL-NC-1.0
+license: AGPL-3.0-only
 metadata:
   hermes:
     tags: [browser, safety, receipts, policy]
