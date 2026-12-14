@@ -1,5 +1,9 @@
 # aside-combination-jev
 
+> **TL;DR** — What: a local, policy-gated harness that runs browser actions through a fail-closed state machine with durable pre-action intent, reobservation after every action, exact completion rules and hash-chained receipts.
+> For: operators who supply their own browser and judgment adapters (CLI, Python API, or Hermes via MCP) and need auditable, reviewable browser automation.
+> Bottom line: it is not a browser driver or a safety guarantee; with no adapters it cannot act at all, sensitive or unknown actions require a human decision, and receipt verification proves record consistency, not that an adapter observed the world correctly.
+
 `aside-combination-jev` is a local, policy-gated harness for browser actions. It places explicit browser and judgment adapters behind a fail-closed state machine, writes durable pre-action intent, reobserves after every action, checks exact completion rules, and produces hash-chained receipts.
 
 It is not a browser driver or a safety guarantee. The operator supplies both adapters and remains responsible for the account, browser session, policy, and review of sensitive outcomes.
@@ -127,6 +131,17 @@ python scripts/smoke_install.py
 ```
 
 The validator is deterministic and returns JSON with a nonzero `checks_run` count. The smoke command creates an isolated environment and verifies package installation, skill installation, import, health, a nonempty receipt, deterministic validation, uninstall, and receipt preservation. The test suite also covers CLI/MCP surfaces and receipt tamper detection.
+
+## FAQ
+
+### How do I make an AI agent's browser actions auditable?
+Run the actions through `aside-jav run` (or the Python API `aside_jav.run_safe_browser_task`) with your browser and judgment adapters. Every run writes a hash-chained JSONL receipt that `aside-jav verify` checks offline.
+
+### Does it include a browser automation driver?
+No. You supply a browser adapter implementing `observe`, `enumerate_candidates` and `execute`; `examples/playwright_live.py` shows a headless-Chromium adapter against a page served on `127.0.0.1`.
+
+### What happens when the agent hits a sensitive action such as a submit or payment?
+Sensitive or unknown actions stop for a separate human decision (the example stops at `NEEDS_HUMAN` without clicking), and deny rules always take precedence over allow rules.
 
 ## Copyright and license
 
