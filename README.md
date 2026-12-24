@@ -1,5 +1,7 @@
 # aside-combination-jev
 
+![aside-combination-jev](docs/images/cover.png)
+
 > **TL;DR** — What: a local, policy-gated harness that runs browser actions through a fail-closed state machine with durable pre-action intent, reobservation after every action, exact completion rules and hash-chained receipts.
 > For: operators who supply their own browser and judgment adapters (CLI, Python API, or Hermes via MCP) and need auditable, reviewable browser automation.
 > Bottom line: it is not a browser driver or a safety guarantee; with no adapters it cannot act at all, sensitive or unknown actions require a human decision, and receipt verification proves record consistency, not that an adapter observed the world correctly.

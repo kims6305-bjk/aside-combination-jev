@@ -1,5 +1,7 @@
 # aside-combination-jev
 
+![aside-combination-jev](docs/images/cover.png)
+
 `aside-combination-jev`는 브라우저 동작을 로컬 정책으로 통제하는 하네스입니다. 명시적인 브라우저·판단 어댑터를 fail-closed 상태 기계 뒤에 두고, 동작 전 durable intent 기록, 동작 후 재관찰, 정확한 완료 조건, hash-chain receipt를 강제합니다.
 
 이 패키지는 브라우저 드라이버가 아니며 절대적인 안전을 보장하지 않습니다. 운영자는 두 어댑터, 브라우저 세션, 정책, 민감한 결과의 검토에 책임을 집니다.
