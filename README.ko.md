@@ -4,6 +4,15 @@
 
 이 패키지는 브라우저 드라이버가 아니며 절대적인 안전을 보장하지 않습니다. 운영자는 두 어댑터, 브라우저 세션, 정책, 민감한 결과의 검토에 책임을 집니다.
 
+## 한눈에 보는 동작
+
+<img src="docs/tour/tour.gif" alt="AI 브라우저 조작 안전장치 — AI가 고른 브라우저 동작을 규칙으로 거르고, 한 일을 기록으로 남깁니다" width="960">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/tour/map-dark.png">
+  <img src="docs/tour/map-light.png" alt="AI 브라우저 조작 안전장치 — AI가 고른 브라우저 동작을 규칙으로 거르고, 한 일을 기록으로 남깁니다">
+</picture>
+
 ## 빠른 시작
 
 Python 3.10 이상이 필요합니다. 소스 checkout에서 다음을 실행합니다.

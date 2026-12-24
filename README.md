@@ -8,6 +8,15 @@
 
 It is not a browser driver or a safety guarantee. The operator supplies both adapters and remains responsible for the account, browser session, policy, and review of sensitive outcomes.
 
+## How it works at a glance
+
+<img src="docs/tour-en/tour.gif" alt="A safety guard for AI browser actions — Checks an AI&#x27;s browser actions against rules and records each step" width="960">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/tour-en/map-dark.png">
+  <img src="docs/tour-en/map-light.png" alt="A safety guard for AI browser actions — Checks an AI&#x27;s browser actions against rules and records each step">
+</picture>
+
 ## Quick start
 
 Python 3.10 or newer is required. From a source checkout:

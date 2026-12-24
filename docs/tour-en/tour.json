@@ -1,0 +1,317 @@
+{
+  "title": "A safety guard for AI browser actions",
+  "tagline": "Checks an AI's browser actions against rules and records each step",
+  "lang": "en",
+  "zones": [
+    {
+      "id": "start",
+      "name": "Start"
+    },
+    {
+      "id": "core",
+      "name": "Control and rules"
+    },
+    {
+      "id": "plug",
+      "name": "Parts and record"
+    },
+    {
+      "id": "out",
+      "name": "Outside"
+    }
+  ],
+  "parts": [
+    {
+      "id": "cli",
+      "zone": "start",
+      "name": "Command desk",
+      "does": "Runs a request file or checks a past record",
+      "paths": [
+        "src/aside_jav/cli.py"
+      ],
+      "outside": false
+    },
+    {
+      "id": "mcp",
+      "zone": "start",
+      "name": "Desk for AI",
+      "does": "Only does health and record checks. It refuses requests to act",
+      "paths": [
+        "src/aside_jav/mcp.py"
+      ],
+      "outside": false
+    },
+    {
+      "id": "policy",
+      "zone": "core",
+      "name": "Permission rules",
+      "does": "Decides to allow the picked action, refuse it, or ask a person",
+      "paths": [
+        "src/aside_jav/core.py"
+      ],
+      "outside": false
+    },
+    {
+      "id": "harness",
+      "zone": "core",
+      "name": "Run manager",
+      "does": "Goes through looking, choosing, checking and acting in order",
+      "paths": [
+        "src/aside_jav/core.py"
+      ],
+      "outside": false
+    },
+    {
+      "id": "done",
+      "zone": "core",
+      "name": "Finish check",
+      "does": "Compares what is on the page with the finish conditions",
+      "paths": [
+        "src/aside_jav/core.py"
+      ],
+      "outside": false
+    },
+    {
+      "id": "verify",
+      "zone": "core",
+      "name": "Record checker",
+      "does": "Works out whether the record is broken or out of order",
+      "paths": [
+        "src/aside_jav/receipts.py"
+      ],
+      "outside": false
+    },
+    {
+      "id": "judge",
+      "zone": "plug",
+      "name": "Judgment part",
+      "does": "Picks one of the possible actions. An example is included",
+      "paths": [
+        "examples/playwright_live.py"
+      ],
+      "outside": false
+    },
+    {
+      "id": "browser",
+      "zone": "plug",
+      "name": "Browser part",
+      "does": "Reads the page and performs the action. An example is included",
+      "paths": [
+        "examples/playwright_live.py"
+      ],
+      "outside": false
+    },
+    {
+      "id": "ledger",
+      "zone": "plug",
+      "name": "Work record",
+      "does": "Writes one line per step to a file, each tied to the line before",
+      "paths": [
+        "src/aside_jav/receipts.py"
+      ],
+      "outside": false
+    },
+    {
+      "id": "page",
+      "zone": "out",
+      "name": "Web page",
+      "does": "The page that is actually read and clicked",
+      "paths": [],
+      "outside": true
+    }
+  ],
+  "links": [
+    {
+      "from": "cli",
+      "to": "harness",
+      "says": "runs the request",
+      "proof": {
+        "path": "src/aside_jav/cli.py",
+        "quote": "value = Harness(_load(args.browser), _load(args.judgment), args.receipt_dir).run(request)"
+      }
+    },
+    {
+      "from": "cli",
+      "to": "verify",
+      "says": "checks a record",
+      "proof": {
+        "path": "src/aside_jav/cli.py",
+        "quote": "value = verify_receipts(args.receipt)"
+      }
+    },
+    {
+      "from": "mcp",
+      "to": "verify",
+      "says": "checks a record",
+      "proof": {
+        "path": "src/aside_jav/mcp.py",
+        "quote": "value = verify_receipts(arguments.get(\"path\", \"\"))"
+      }
+    },
+    {
+      "from": "harness",
+      "to": "judge",
+      "says": "asks for a choice",
+      "proof": {
+        "path": "src/aside_jav/core.py",
+        "quote": "self.judgment.judge(observation, candidates, request[\"goal\"])"
+      }
+    },
+    {
+      "from": "harness",
+      "to": "policy",
+      "says": "checks if allowed",
+      "proof": {
+        "path": "src/aside_jav/core.py",
+        "quote": "verdict = _policy(request, candidate, decision, candidates)"
+      }
+    },
+    {
+      "from": "harness",
+      "to": "browser",
+      "says": "reads page and acts",
+      "proof": {
+        "path": "src/aside_jav/core.py",
+        "quote": "self.browser.execute(candidate, request[\"browser_context\"])"
+      }
+    },
+    {
+      "from": "harness",
+      "to": "done",
+      "says": "checks if finished",
+      "proof": {
+        "path": "src/aside_jav/core.py",
+        "quote": "completion = evaluate_completion(request[\"goal\"], observation)"
+      }
+    },
+    {
+      "from": "harness",
+      "to": "ledger",
+      "says": "records before acting",
+      "proof": {
+        "path": "src/aside_jav/core.py",
+        "quote": "ledger.append(\"intent_durable\", {\"intent\": intent, \"intent_fingerprint\": fingerprint(intent)})"
+      }
+    },
+    {
+      "from": "harness",
+      "to": "verify",
+      "says": "checks at the end",
+      "proof": {
+        "path": "src/aside_jav/core.py",
+        "quote": "verified = verify_receipts(ledger.path)"
+      }
+    },
+    {
+      "from": "verify",
+      "to": "ledger",
+      "says": "reads the record",
+      "proof": {
+        "path": "src/aside_jav/receipts.py",
+        "quote": "with receipt.open(\"r\", encoding=\"utf-8\") as stream:"
+      }
+    },
+    {
+      "from": "browser",
+      "to": "page",
+      "says": "reads and clicks",
+      "proof": {
+        "path": "examples/playwright_live.py",
+        "quote": "self.page.click(f\"[data-testid={cand['target']['stable_id']}]\")"
+      }
+    }
+  ],
+  "stories": [
+    {
+      "name": "Click one button",
+      "beats": [
+        {
+          "part": "cli",
+          "text": "You hand in a request with the task and the finish conditions"
+        },
+        {
+          "part": "harness",
+          "text": "It reads the page and gathers the possible actions"
+        },
+        {
+          "part": "judge",
+          "text": "One action is picked from them"
+        },
+        {
+          "part": "harness",
+          "text": "If the rules allow it, the plan is recorded first"
+        },
+        {
+          "part": "browser",
+          "text": "The chosen button is clicked"
+        },
+        {
+          "part": "harness",
+          "text": "It reads the page again, compares it with the conditions and reports"
+        }
+      ]
+    },
+    {
+      "name": "Stop a risky action",
+      "beats": [
+        {
+          "part": "harness",
+          "text": "Before acting, it hands the picked action to the rules"
+        },
+        {
+          "part": "policy",
+          "text": "Forbidden actions are refused, and sensitive ones are left to a person"
+        },
+        {
+          "part": "harness",
+          "text": "If it is not allowed, it stops without clicking"
+        },
+        {
+          "part": "ledger",
+          "text": "The reason for stopping stays in the record"
+        }
+      ]
+    },
+    {
+      "name": "Check a past record",
+      "beats": [
+        {
+          "part": "cli",
+          "text": "You choose the record file to check"
+        },
+        {
+          "part": "verify",
+          "text": "It checks that each line ties to the one before and the order is right"
+        },
+        {
+          "part": "ledger",
+          "text": "It only reads the file and does not use the internet"
+        }
+      ]
+    }
+  ],
+  "built": {
+    "files": {
+      "examples/playwright_live.py": {
+        "at": "examples/playwright_live.py",
+        "id": "382b7ded5c98a0c5bb8c6d88c13790b0e2174d53"
+      },
+      "src/aside_jav/cli.py": {
+        "at": "src/aside_jav/cli.py",
+        "id": "9e7ea94cfbbdd392a9a63b85272b781c788edabe"
+      },
+      "src/aside_jav/core.py": {
+        "at": "src/aside_jav/core.py",
+        "id": "45163578c00ef32b7cab70c2dae7be4141640987"
+      },
+      "src/aside_jav/mcp.py": {
+        "at": "src/aside_jav/mcp.py",
+        "id": "8907c8c9e02d05797941ccc8d3f870dc70544770"
+      },
+      "src/aside_jav/receipts.py": {
+        "at": "src/aside_jav/receipts.py",
+        "id": "4a61130e277b5efb8debf8a47b8c701d381c897a"
+      }
+    }
+  }
+}
